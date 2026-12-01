@@ -167,6 +167,12 @@
             android:name=".activity.NrChartWrite"
             android:theme="@android:style/Theme.Dialog"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".activity.NrAdmAss"
+            android:exported="false"
+            android:label="간호정보조사지"
+            android:theme="@style/CustomTitleTheme"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
 
         <provider
             android:name="android.support.v4.content.FileProvider"

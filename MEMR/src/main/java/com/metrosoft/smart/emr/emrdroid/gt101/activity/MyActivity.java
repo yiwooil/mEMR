@@ -380,21 +380,7 @@ public class MyActivity extends Activity {
             return null;
         }
         try {
-            String servletUseYn = "";
-            String servletIp = "";
-            if (isBC == true) {
-                // Basecamp로 연결시는 기본으로 사용한다.
-                servletIp = "";
-            } else {
-                // 병원자료를 읽을 때 WAS가 Basecamp와 다른 서버에 접속해야하는지 정의
-                servletUseYn = EmrSettingsUtil.getServletUseYn(getBaseContext());
-                Log.d("EmrDroid", "servletUseYn = " + servletUseYn);
-                servletIp = EmrSettingsUtil.getServletIp(getBaseContext());
-                Log.d("EmrDroid", "servletIp = " + servletIp);
-                if (servletUseYn.equalsIgnoreCase("y") == false) servletIp = "";
-            }
-            Log.d("EmrDroid", "servletIp = " + servletIp);
-            mServletHelper.setServletIp(servletIp);
+            configureServlet(isBC);
             return mServletHelper.getXml(url, param, readTmeOut);
         } catch (Exception e) {
             setXmlError(true, e.getLocalizedMessage());
@@ -402,17 +388,32 @@ public class MyActivity extends Activity {
         }
     }
 
-    protected String getFullUrl(String url) {
-        String servletUseYn = "";
-        String servletIp = "";
-        // 병원자료를 읽을 때 WAS가 Basecamp와 다른 서버에 접속해야하는지 정의
-        servletUseYn = EmrSettingsUtil.getServletUseYn(getBaseContext());
-        Log.d("EmrDroid", "servletUseYn = " + servletUseYn);
-        servletIp = EmrSettingsUtil.getServletIp(getBaseContext());
-        Log.d("EmrDroid", "servletIp = " + servletIp);
-        if (servletUseYn.equalsIgnoreCase("y") == false) servletIp = "";
-        mServletHelper.setServletIp(servletIp);
+    protected String getXmlPost(String servlet, HashMap<String, String> params) {
+        setXmlError(false, "");
+        if (!isOnNetwork()) {
+            setXmlError(true, getString(R.string.network_connection_close_message));
+            return null;
+        }
+        try {
+            configureServlet(false);
+            return mServletHelper.getXmlPost(servlet, params);
+        } catch (Exception e) {
+            setXmlError(true, e.getLocalizedMessage());
+            return null;
+        }
+    }
 
+    private void configureServlet(boolean isBC) {
+        String servletIp = "";
+        if (!isBC && "y".equalsIgnoreCase(EmrSettingsUtil.getServletUseYn(getBaseContext()))) {
+            servletIp = EmrSettingsUtil.getServletIp(getBaseContext());
+        }
+        Log.d("EmrDroid", "servletIp = " + servletIp);
+        mServletHelper.setServletIp(servletIp);
+    }
+
+    protected String getFullUrl(String url) {
+        configureServlet(false);
         return mServletHelper.getFullUrl(url);
     }
 
