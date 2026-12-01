@@ -775,6 +775,14 @@ public class InPatientList extends MyActivity implements ListView.OnItemClickLis
                 intent.putExtra("drid",drid); // 2026.03.18 WOOIL - 추치의 추가
                 startActivity(intent);
                 break;
+            case 9: // 간호정보조사지
+                intent = new Intent(this, NrAdmAss.class);
+                intent.putExtra("pid", pid);
+                intent.putExtra("bededt", bededt);
+                intent.putExtra("patientinfo", patientinfo);
+                intent.putExtra("fromtitle", getTitle());
+                startActivity(intent);
+                break;
             case 301: // TPR 조회
                 intent = new Intent(this, TprSheet.class);
                 intent.putExtra("pid", pid);
@@ -1547,6 +1555,7 @@ public class InPatientList extends MyActivity implements ListView.OnItemClickLis
         menu.getMenu().add(0, 1, 0, "처방조회");      // 처방조회
         menu.getMenu().add(0, 2, 0, "기록지조회");
         menu.getMenu().add(0, 3, 0, "간호기록지조회");
+        menu.getMenu().add(0, 9, 0, "간호정보조사지");
         menu.getMenu().add(0, 4, 0, "투약기록지조회");
         menu.getMenu().add(0, 5, 0, "영상진단결과"); // 영상진단결과
         menu.getMenu().add(0, 6, 0, "기능검사결과"); // 기능검사결과

@@ -1,0 +1,1365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nr_adm_ass_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+    <LinearLayout
+        style="@style/NrAdmAssRow"
+        android:id="@+id/nr_adm_ass_form"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="120dp">
+        <LinearLayout
+            style="@style/NrAdmAssRow"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:labelFor="@id/nr_adm_ass_txt_dx"
+                android:text="진단명" />
+
+            <TextView
+                style="@style/NrAdmAssLabel"
+                android:layout_width="192dp"
+                android:layout_marginLeft="8dp"
+                android:labelFor="@id/nr_adm_ass_txt_tel"
+                android:text="전화" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssRow"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <EditText
+                style="@style/NrAdmAssMultilineInput"
+                android:id="@+id/nr_adm_ass_txt_dx"
+                android:layout_width="0dp"
+                android:layout_marginLeft="16dp"
+                android:layout_weight="1"
+                android:lines="3" />
+
+            <EditText
+                style="@style/NrAdmAssMultilineInput"
+                android:id="@+id/nr_adm_ass_txt_tel"
+                android:layout_width="192dp"
+                android:layout_marginLeft="8dp"
+                android:lines="3" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssSection">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:text="입원상태" />
+
+            <View style="@style/NrAdmAssDivider" />
+
+            <LinearLayout style="@style/NrAdmAssSectionContent">
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="입원경로" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    android:id="@+id/nr_adm_ass_ad_path_group"
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_path_0"
+                        android:text="외래" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_path_1"
+                        android:text="응급실" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_path_2"
+                        android:text="기타" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="입원방법" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    android:id="@+id/nr_adm_ass_ad_method_group"
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_method_0"
+                        android:text="도보" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_method_1"
+                        android:text="앉는차" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_method_2"
+                        android:text="눕는차" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_ad_method_3"
+                        android:text="기타" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="활력증상" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="128dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_ad_tpr_0"
+                            android:text="혈압 (mmHg)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_ad_tpr_0" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_ad_tpr_1"
+                            android:text="체온 (℃)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_ad_tpr_1"
+                            android:inputType="numberDecimal" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_ad_tpr_2"
+                            android:text="맥박 (/min)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_ad_tpr_2"
+                            android:inputType="numberDecimal" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_ad_tpr_3"
+                            android:text="호흡 (/min)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_ad_tpr_3"
+                            android:inputType="numberDecimal" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_ad_tpr_4"
+                            android:text="체중 (kg)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_ad_tpr_4"
+                            android:inputType="numberDecimal" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_height"
+                            android:text="신장 (cm)" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_height"
+                            android:inputType="numberDecimal" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssSection">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:text="입원 및 일반 정보" />
+
+            <View style="@style/NrAdmAssDivider" />
+
+            <LinearLayout style="@style/NrAdmAssSectionContent">
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="144dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_job"
+                            android:text="직업" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_job" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="144dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_religion"
+                            android:text="종교" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_religion" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="200dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_edu_l"
+                            android:text="문화/종교적 특수성" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_edu_l" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="184dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ad_obj"
+                            android:text="입원동기" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ad_obj" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="144dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_ill_st"
+                            android:text="발병일" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_ill_st" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <LinearLayout
+                    style="@style/NrAdmAssField">
+                    <TextView
+                        style="@style/NrAdmAssLabel"
+                        android:labelFor="@id/nr_adm_ass_txt_mj_dx"
+                        android:text="주증상" />
+                    <EditText
+                        style="@style/NrAdmAssInput"
+                        android:id="@+id/nr_adm_ass_txt_mj_dx" />
+                </LinearLayout>
+
+                <EditText
+                    style="@style/NrAdmAssMultilineInput"
+                    android:id="@+id/nr_adm_ass_txt_so_desc"
+                    android:lines="5"
+                    android:hint="최대 5줄 이내로 작성" />
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="과거병력" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_old_ill_0"
+                            android:layout_width="match_parent"
+                            android:text="당뇨" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_old_ill_0"
+                            android:hint="당뇨 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_old_ill_1"
+                            android:layout_width="match_parent"
+                            android:text="고혈압" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_old_ill_1"
+                            android:hint="고혈압 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_old_ill_2"
+                            android:layout_width="match_parent"
+                            android:text="간염" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_old_ill_2"
+                            android:hint="간염 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_old_ill_3"
+                            android:layout_width="match_parent"
+                            android:text="결핵" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_old_ill_3"
+                            android:hint="결핵 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_old_ill_4"
+                            android:layout_width="match_parent"
+                            android:text="기타" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_old_ill_4"
+                            android:hint="기타 상세" />
+                    </LinearLayout>
+
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_old_ill_5"
+                        android:text="없음" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="가족병력" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_fhx_0"
+                            android:layout_width="match_parent"
+                            android:text="당뇨" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_fhx_0"
+                            android:hint="당뇨 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_fhx_1"
+                            android:layout_width="match_parent"
+                            android:text="고혈압" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_fhx_1"
+                            android:hint="고혈압 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_fhx_2"
+                            android:layout_width="match_parent"
+                            android:text="간염" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_fhx_2"
+                            android:hint="간염 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_fhx_3"
+                            android:layout_width="match_parent"
+                            android:text="결핵" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_fhx_3"
+                            android:hint="결핵 상세" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssHistoryField">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_fhx_4"
+                            android:layout_width="match_parent"
+                            android:text="암" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_fhx_4"
+                            android:hint="암 상세" />
+                    </LinearLayout>
+
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_fhx_5"
+                        android:text="해당없음" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <LinearLayout
+                    style="@style/NrAdmAssField">
+                    <TextView
+                        style="@style/NrAdmAssLabel"
+                        android:labelFor="@id/nr_adm_ass_txt_med_st_0"
+                        android:text="최근투약상태" />
+                    <EditText
+                        style="@style/NrAdmAssInput"
+                        android:id="@+id/nr_adm_ass_txt_med_st_0"
+                        android:layout_marginLeft="16dp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="약물 알레르기" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_med_st_0"
+                        android:text="없음" />
+
+                    <LinearLayout style="@style/NrAdmAssInlineDetail">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_med_st_1"
+                            android:labelFor="@id/nr_adm_ass_txt_med_st_sub_0"
+                            android:text="있음" />
+                        <EditText
+                            style="@style/NrAdmAssInlineDetailInput"
+                            android:id="@+id/nr_adm_ass_txt_med_st_sub_0" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="음식 알레르기" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_c_food_0"
+                        android:text="없음" />
+
+                    <LinearLayout style="@style/NrAdmAssInlineDetail">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_c_food_1"
+                            android:labelFor="@id/nr_adm_ass_txt_med_st_sub_1"
+                            android:text="있음" />
+                        <EditText
+                            style="@style/NrAdmAssInlineDetailInput"
+                            android:id="@+id/nr_adm_ass_txt_med_st_sub_1" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="항생제 알레르기" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_c_anti_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_c_anti_1"
+                        android:text="있음" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_c_anti_2"
+                            android:text="페니실린계" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_c_anti_3"
+                        android:text="기타베타락탐계" />
+
+                    <LinearLayout style="@style/NrAdmAssInlineDetail">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_c_anti_4"
+                            android:labelFor="@id/nr_adm_ass_txt_anti"
+                            android:text="기타" />
+                        <EditText
+                            style="@style/NrAdmAssInlineDetailInput"
+                            android:id="@+id/nr_adm_ass_txt_anti" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="임신여부" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_pregnancy_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_pregnancy_1"
+                        android:text="있음" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <LinearLayout
+                    style="@style/NrAdmAssField">
+                    <TextView
+                        style="@style/NrAdmAssLabel"
+                        android:labelFor="@id/nr_adm_ass_txt_ad_op_his"
+                        android:text="입원 및 수술경력" />
+                    <EditText
+                        style="@style/NrAdmAssInput"
+                        android:id="@+id/nr_adm_ass_txt_ad_op_his"
+                        android:layout_marginLeft="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssSection">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:text="신체적 상태" />
+
+            <View style="@style/NrAdmAssDivider" />
+
+            <LinearLayout style="@style/NrAdmAssSectionContent">
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="호흡기 문제" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_respirator_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_respirator_1"
+                        android:text="있음" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView
+                            style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_respirator_sub_0"
+                            android:text="호흡곤란" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_respirator_sub_1"
+                        android:text="청색증" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_respirator_sub_2"
+                        android:text="기침" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_respirator_sub_3"
+                            android:text="가래" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="동통" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_dong_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_dong_1"
+                        android:text="있음-부위정도" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView
+                            style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_dong_sub_0"
+                            android:text="둔함" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_dong_sub_1"
+                        android:text="쑤심" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_dong_sub_2"
+                        android:text="퍼짐" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_dong_sub_3"
+                        android:text="예리함" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_dong_sub_4"
+                            android:text="찌르는 듯함" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="마비 및 쇠약" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_paralysis_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_paralysis_1"
+                        android:text="있음" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_paralysis_sub_0"
+                            android:text="상지 좌" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_paralysis_sub_1"
+                            android:layout_marginLeft="8dp"
+                            android:text="상지 우" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_paralysis_sub_2"
+                            android:text="하지 좌" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_paralysis_sub_3"
+                            android:layout_marginLeft="8dp"
+                            android:text="하지 우" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="명백한 기형" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_deformaition_0"
+                        android:text="없음" />
+
+                    <LinearLayout style="@style/NrAdmAssInlineDetail">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_deformaition_1"
+                            android:text="있음" />
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_marginLeft="8dp"
+                            android:labelFor="@id/nr_adm_ass_txt_deformaition"
+                            android:text="보조기구" />
+                        <EditText
+                            style="@style/NrAdmAssInlineDetailInput"
+                            android:id="@+id/nr_adm_ass_txt_deformaition" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="시력장애" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_sight_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_sight_1"
+                        android:text="있음" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_sight_sub_0"
+                            android:text="의안" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_sight_sub_1"
+                        android:text="안경" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_sight_sub_2"
+                            android:text="콘텍트렌즈" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="청력장애" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_hearing_0"
+                        android:text="없음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_hearing_1"
+                        android:text="있음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_hearing_2"
+                        android:text="보청기" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="피부상태" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_0"
+                        android:text="정상" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_1"
+                        android:text="비정상" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_skin_st_sub_0"
+                            android:text="발진" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_1"
+                        android:text="물집" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_2"
+                        android:text="흉터" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_3"
+                        android:text="상처" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_4"
+                        android:text="반점" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_5"
+                        android:text="욕창" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_6"
+                        android:text="발한" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_7"
+                        android:text="건조" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_8"
+                        android:text="불결함" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_st_sub_9"
+                        android:text="소양감" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_skin_st_sub_10"
+                            android:text="부종" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="피부색깔" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_color_0"
+                        android:text="정상" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_color_1"
+                        android:text="창백" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_color_2"
+                        android:text="홍조" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_color_3"
+                        android:text="청색조" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_skin_color_4"
+                        android:text="황달" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssSection">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:text="의식 및 정서 상태" />
+
+            <View style="@style/NrAdmAssDivider" />
+
+            <LinearLayout style="@style/NrAdmAssSectionContent">
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="지남력" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_0"
+                        android:text="있음" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_1"
+                        android:text="없음" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <TextView style="@style/NrAdmAssOpeningParenthesis" />
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_css_sub_0"
+                            android:text="시간" />
+                    </LinearLayout>
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_sub_1"
+                        android:text="장소" />
+                    <LinearLayout
+                        style="@style/NrAdmAssInlineGroup"
+                        android:layout_width="wrap_content">
+                        <CheckBox
+                            style="@style/NrAdmAssOption"
+                            android:id="@+id/nr_adm_ass_chk_css_sub_2"
+                            android:text="사람" />
+                        <TextView style="@style/NrAdmAssClosingParenthesis" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="의식상태" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_st_0"
+                        android:text="명료" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_st_1"
+                        android:text="혼돈" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_st_2"
+                        android:text="반의식" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_st_3"
+                        android:text="무의식" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="의사소통" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_comm_0"
+                        android:text="원만함" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_comm_1"
+                        android:text="곤란함" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_comm_2"
+                        android:text="불가능" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_comm_3"
+                        android:text="기타언어장애" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="정서상태" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_0"
+                        android:text="안정" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_1"
+                        android:text="불안" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_2"
+                        android:text="슬픔" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_3"
+                        android:text="분노" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_4"
+                        android:text="우울" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_css_emotion_5"
+                        android:text="기타" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssSection">
+            <TextView
+                style="@style/NrAdmAssHeading"
+                android:text="습관" />
+
+            <View style="@style/NrAdmAssDivider" />
+
+            <LinearLayout style="@style/NrAdmAssSectionContent">
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="대변" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_0"
+                            android:text="횟수" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_0"
+                            android:inputType="number" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_1"
+                            android:text="색깔" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_2"
+                            android:text="설사" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_2" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_3"
+                            android:text="변비" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_3" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_4"
+                            android:text="동통" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_4" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="132dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_5"
+                            android:text="다른포함물" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_5" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_stool_6"
+                            android:text="기타" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_stool_6" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="소변" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_urin_0"
+                            android:text="횟수" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_urin_0"
+                            android:inputType="number" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_urin_1"
+                            android:text="양" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_urin_1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_urin_2"
+                            android:text="색깔" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_urin_2" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="112dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_urin_3"
+                            android:text="냄새" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_urin_3" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_urin_0"
+                        android:text="긴급뇨의" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_urin_1"
+                        android:text="실금" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_urin_2"
+                        android:text="동통" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_urin_3"
+                        android:text="작열감" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_urin_4"
+                        android:text="기타" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="수면상태" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="128dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_sleep_0"
+                            android:text="수면시간" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_sleep_0" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="128dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_sleep_1"
+                            android:text="수면장애" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_sleep_1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="152dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_sleep_2"
+                            android:text="수면을 돕는법" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_sleep_2" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="음주" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="128dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_algol_0"
+                            android:text="양" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_algol_0" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/NrAdmAssField"
+                        android:layout_width="128dp">
+                        <TextView
+                            style="@style/NrAdmAssLabel"
+                            android:labelFor="@id/nr_adm_ass_txt_algol_1"
+                            android:text="기간" />
+                        <EditText
+                            style="@style/NrAdmAssInput"
+                            android:id="@+id/nr_adm_ass_txt_algol_1" />
+                    </LinearLayout>
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <LinearLayout
+                    style="@style/NrAdmAssField">
+                    <TextView
+                        style="@style/NrAdmAssLabel"
+                        android:labelFor="@id/nr_adm_ass_txt_smoking"
+                        android:text="흡연" />
+                    <EditText
+                        style="@style/NrAdmAssInput"
+                        android:id="@+id/nr_adm_ass_txt_smoking"
+                        android:layout_marginLeft="16dp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="대피유형" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_evacuate_0"
+                        android:text="A 들것 사용 대피" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_evacuate_1"
+                        android:text="B 부축, 업어서 대피" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_evacuate_2"
+                        android:text="C 걸어서 대피" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+
+                <TextView
+                    style="@style/NrAdmAssPrompt"
+                    android:text="채혈금지" />
+
+                <com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow
+                    style="@style/NrAdmAssIndentedRow">
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_bloodban_0"
+                        android:text="왼쪽 채혈 금지" />
+                    <CheckBox
+                        style="@style/NrAdmAssOption"
+                        android:id="@+id/nr_adm_ass_chk_bloodban_1"
+                        android:text="우측 채혈 금지" />
+                </com.metrosoft.smart.emr.emrdroid.gt101.view.WrappingRow>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/NrAdmAssInlineGroup"
+            android:layout_marginTop="20dp"
+            android:paddingLeft="16dp">
+            <TextView
+                style="@style/NrAdmAssLabel"
+                android:layout_width="wrap_content"
+                android:labelFor="@id/nr_adm_ass_txt_svc_nm"
+                android:text="정보제공자" />
+            <EditText
+                style="@style/NrAdmAssInlineDetailInput"
+                android:id="@+id/nr_adm_ass_txt_svc_nm" />
+
+            <TextView
+                style="@style/NrAdmAssLabel"
+                android:layout_width="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text="작성자" />
+            <EditText
+                style="@style/NrAdmAssInlineDetailInput"
+                android:id="@+id/nr_adm_ass_txt_empid"
+                android:contentDescription="작성자 ID" />
+            <EditText
+                style="@style/NrAdmAssInlineDetailInput"
+                android:id="@+id/nr_adm_ass_txt_empnm"
+                android:contentDescription="작성자 이름" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

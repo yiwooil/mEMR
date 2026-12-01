@@ -14,6 +14,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
@@ -168,14 +169,19 @@ public class ServletHelper {
 	}
 	
 	public String getXmlPost(String servlet,HashMap<String, String> param) throws Exception {
-		StringBuilder xml = new StringBuilder();
-		String addr = ipAddress + "/emrdroid/servlet/" + servlet;
-		String paramString=getParamString(param);
-		Log.d("EmrDroid-Servlet", "addr="+addr);
-		Log.d("EmrDroid-Servlet", "paramString="+paramString);
-		URL url = new URL(addr);
-		HttpURLConnection conn = null;
-		if (url.getProtocol().toLowerCase().equals("https")) {
+		StringBuilder form = new StringBuilder();
+		for (Map.Entry<String, String> entry : param.entrySet()) {
+			if (form.length() > 0) {
+				form.append('&');
+			}
+			form.append(URLEncoder.encode(entry.getKey(), "UTF-8"));
+			form.append('=');
+			form.append(URLEncoder.encode(entry.getValue(), "UTF-8"));
+		}
+		byte[] body = form.toString().getBytes("UTF-8");
+		URL url = new URL(getFullUrl(servlet));
+		HttpURLConnection conn;
+		if ("https".equalsIgnoreCase(url.getProtocol())) {
 			trustAllHosts();
 			HttpsURLConnection https = (HttpsURLConnection) url.openConnection();
 			https.setHostnameVerifier(DO_NOT_VERIFY);
@@ -183,35 +189,34 @@ public class ServletHelper {
 		} else {
 			conn = (HttpURLConnection) url.openConnection();
 		}
-		DataOutputStream out;
-		if (conn != null) {
+		try {
 			conn.setConnectTimeout(10000);
-			conn.setDoInput(true); // 기본 true
-			conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+			conn.setReadTimeout(30000);
+			conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
 			conn.setRequestMethod("POST");
-			conn.setDoOutput(true); // true이면 RequestMethos가 자동으로 POST임.
+			conn.setDoOutput(true);
 			conn.setUseCaches(false);
+			conn.setInstanceFollowRedirects(false);
 			conn.setRequestProperty("Connection", "close");
-			out=null;
-			out=new DataOutputStream(conn.getOutputStream());
-			//out.writeBytes(paramString);
-			out.write(paramString.getBytes("utf-8"));
-			out.flush();
-			out.close();
-			//
-			if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
-				BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "utf-8"));
-				for (;;) {
-					int read = br.read();
-					if (read == -1)
-						break;
-					xml.append((char) read);
-				}
-				br.close();
+			conn.setFixedLengthStreamingMode(body.length);
+			try (DataOutputStream out = new DataOutputStream(conn.getOutputStream())) {
+				out.write(body);
 			}
+			int responseCode = conn.getResponseCode();
+			if (responseCode != HttpURLConnection.HTTP_OK) {
+				throw new IOException("HTTP " + responseCode);
+			}
+			StringBuilder response = new StringBuilder();
+			try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), "UTF-8"))) {
+				char[] buffer = new char[4096];
+				for (int length; (length = reader.read(buffer)) != -1;) {
+					response.append(buffer, 0, length);
+				}
+			}
+			return response.toString();
+		} finally {
 			conn.disconnect();
 		}
-		return xml.toString();
 	}
 
 	private String getParamString(HashMap<String, String> param){
