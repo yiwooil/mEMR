@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nr_adm_ass_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@android:color/white" />
+
+    <TextView
+        android:id="@id/patientInfoTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_navi_bg"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/pat_info_bar_height"
+        android:padding="10dp"
+        android:textColor="@color/titleforeground"
+        android:textSize="@dimen/large_text_size" />
+
+    <TextView
+        android:id="@+id/nr_adm_ass_new_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="right"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="16dp"
+        android:background="@android:color/holo_red_dark"
+        android:paddingLeft="12dp"
+        android:paddingTop="4dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="4dp"
+        android:text="신규"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/normal_text_size"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <include
+        layout="@layout/nr_adm_ass"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
