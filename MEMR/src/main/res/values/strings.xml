@@ -34,6 +34,7 @@
     <string name="emr_scan">기타서식조회</string>
     <string name="emr_scan_view">기타서식</string>
     <string name="patient_hos_hx">입내원이력</string>
+    <string name="patient_safe_check_camera_enabled">바코드 카메라 사용</string>
     <string name="exit">종료</string>
     <string name="ok">확인</string>
     <string name="sort">정렬</string>

@@ -6,9 +6,13 @@ import android.os.Bundle;
 import android.os.Vibrator;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -78,6 +82,8 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
     private Button mInfnoContinue;
     // 바코드 스캐너 뷰
     private CompoundBarcodeView mBarcodeScanner; // 2025.12.08 WOOIL
+    private CheckBox mBarcodeCameraEnabled;
+    private LinearLayout mPhoneForm;
     // 현재 스캔 결과를 넣어 줄 타겟 EditText
     private EditText mCurrentScanTarget; // 2025.12.08 WOOIL
     // 카메라 퍼미션용
@@ -88,6 +94,11 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
         super.onCreate(savedInstanceState);
         super.onCreate(savedInstanceState, R.layout.patient_safe_check, "");
         super.setQueryButton(false);
+        mPhoneForm = (LinearLayout) findViewById(R.id.patient_safe_check_phone_form);
+        if (mPhoneForm != null) {
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+                    | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
 
         mXmlPid = "";
         mXmlSpcno = "";
@@ -159,8 +170,22 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
         mBarcodeScanner = (CompoundBarcodeView) findViewById(R.id.barcode_scanner);
         if (mBarcodeScanner != null) {
             mBarcodeScanner.decodeContinuous(mBarcodeCallback);
-            mBarcodeScanner.setVisibility(View.GONE);
+            setBarcodePreviewVisible(false);
         }
+
+        mBarcodeCameraEnabled = (CheckBox) findViewById(R.id.barcode_camera_enabled);
+        mBarcodeCameraEnabled.setChecked(EmrSettingsUtil.isPatientSafeCheckCameraEnabled(this));
+        mBarcodeCameraEnabled.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                EmrSettingsUtil.setPatientSafeCheckCameraEnabled(PatientSafeCheck.this, isChecked);
+                if (isChecked) {
+                    startCameraWithPermissionCheck();
+                } else {
+                    stopCamera();
+                }
+            }
+        });
 
         // 2025.12.08 WOOIL - 공통 포커스 리스너
         View.OnFocusChangeListener scanFocusListener = new View.OnFocusChangeListener() {
@@ -190,7 +215,7 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
         super.onResume();
         if (mBarcodeScanner != null &&
                 mBarcodeScanner.getVisibility() == View.VISIBLE) {
-            mBarcodeScanner.resume();
+            startCameraWithPermissionCheck();
         }
     }
 
@@ -995,18 +1020,17 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
     private BarcodeCallback mBarcodeCallback = new BarcodeCallback() {
         @Override
         public void barcodeResult(BarcodeResult result) {
-            if (result == null || result.getText() == null) {
+            if (!canStartCamera() || mBarcodeScanner.getVisibility() != View.VISIBLE
+                    || result == null || result.getText() == null) {
                 return;
             }
 
             String value = result.getText();
 
             // 한 번 읽었으면 현재 타겟 EditText 에 값 세팅
-            if (mCurrentScanTarget != null) {
-                mCurrentScanTarget.setText(value);
-                mCurrentScanTarget.setSelection(value.length()); // 커서 끝으로
-                mCurrentScanTarget.clearFocus();
-            }
+            mCurrentScanTarget.setText(value);
+            mCurrentScanTarget.setSelection(value.length()); // 커서 끝으로
+            mCurrentScanTarget.clearFocus();
 
             // 카메라/스캔 정지 및 숨김
             stopCamera();
@@ -1018,13 +1042,16 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
         }
     };
 
+    private boolean canStartCamera() {
+        return mBarcodeScanner != null && mBarcodeCameraEnabled.isChecked()
+                && mCurrentScanTarget != null && mCurrentScanTarget.getVisibility() == View.VISIBLE;
+    }
+
     // 2025.12.08 WOOIL
     private void startCamera() {
-        if (mBarcodeScanner == null) return;
-        // 2026.01.02 WOOIL - 카메라를 사용하지 않는 병원은 카메라를 보이지 않게 한다.
-        if (EmrSettingsUtil.getBarcodeScannerYn(getBaseContext()) == false) return;
+        if (!canStartCamera()) return;
 
-        mBarcodeScanner.setVisibility(View.VISIBLE);
+        setBarcodePreviewVisible(true);
         mBarcodeScanner.resume();
     }
 
@@ -1033,11 +1060,21 @@ public class PatientSafeCheck extends MyActivity implements OnClickListener {
         if (mBarcodeScanner == null) return;
 
         mBarcodeScanner.pause();
-        mBarcodeScanner.setVisibility(View.GONE);
+        setBarcodePreviewVisible(false);
+    }
+
+    private void setBarcodePreviewVisible(boolean visible) {
+        mBarcodeScanner.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (mPhoneForm != null) {
+            mPhoneForm.setGravity(Gravity.CENTER_HORIZONTAL
+                    | (visible ? Gravity.TOP : Gravity.CENTER_VERTICAL));
+        }
     }
 
     // 2025.12.08 WOOIL
     private void startCameraWithPermissionCheck() {
+        if (!canStartCamera()) return;
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (checkSelfPermission(Manifest.permission.CAMERA)
                     != PackageManager.PERMISSION_GRANTED) {
