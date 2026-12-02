@@ -212,6 +212,7 @@ public class Login extends MyActivity {
             ed.putString("servletIp", servletIp);
             ed.putString("emrCompany", emrCompany);
             ed.putString("userName", xml.substring(3));
+            ed.remove("nrAdmAssYn");
             ed.commit();
 
             getHospitalInformation();
@@ -320,6 +321,11 @@ public class Login extends MyActivity {
                     ed.putString("nrChartAiYn", "");
                     ed.putString("nrChartAiYn", rsHelper.getString(0, "nr_chart_ai_yn"));
                 } catch (JSONException e) {
+                }
+                try {
+                    ed.putString("nrAdmAssYn", rsHelper.getString(0, "nr_adm_ass_yn"));
+                } catch (JSONException e) {
+                    // 이전 버전의 서버에서는 옵션이 없을 수 있다.
                 }
                 // 임시저장동의서 리스트 조회시 동의서 별로 기본으로 접힐지 여부
                 try {

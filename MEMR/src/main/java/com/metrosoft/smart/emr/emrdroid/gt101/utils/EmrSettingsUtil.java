@@ -107,6 +107,12 @@ public class EmrSettingsUtil {
 		return context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).getString("nrChartAiYn", "").equalsIgnoreCase("Y");
 	}
 
+	// 로그인 정보 - 간호정보조사지 사용 여부
+	public static boolean getNrAdmAssYn(Context context) {
+		String value = context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).getString("nrAdmAssYn", "");
+		return "y".equalsIgnoreCase(value.trim());
+	}
+
 	// 로그인 정보 - 임시저장동의서 리스트에서 동의서별로 접었다 폁쳤다 할지 여부
 	public static boolean getPresavedConsentFormListCollapseYn(Context context) {
 		return context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).getString("presavedConsentFormListCollapseYn", "").equalsIgnoreCase("Y");
