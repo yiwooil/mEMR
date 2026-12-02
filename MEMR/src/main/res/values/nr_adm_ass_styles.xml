@@ -21,13 +21,13 @@
 
     <style name="NrAdmAssLabel" parent="NrAdmAssRow">
         <item name="android:textColor">@android:color/primary_text_light</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <style name="NrAdmAssHeading" parent="NrAdmAssLabel">
         <item name="android:accessibilityHeading">true</item>
         <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">@dimen/normal_text_size</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -54,13 +54,13 @@
     <style name="NrAdmAssInput" parent="NrAdmAssRow">
         <item name="android:inputType">text</item>
         <item name="android:singleLine">true</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <style name="NrAdmAssMultilineInput" parent="NrAdmAssRow">
         <item name="android:gravity">top|start</item>
         <item name="android:inputType">textMultiLine</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <style name="NrAdmAssInlineGroup" parent="NrAdmAssRow">
@@ -82,7 +82,7 @@
     <style name="NrAdmAssOption" parent="NrAdmAssLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">20sp</item>
     </style>
 
     <style name="NrAdmAssParenthesis" parent="NrAdmAssLabel">

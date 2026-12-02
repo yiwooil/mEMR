@@ -317,11 +317,6 @@ public class Login extends MyActivity {
                 } catch (JSONException e) {
                 }
                 try {
-                    ed.putString("barcodeScannerYn", "");
-                    ed.putString("barcodeScannerYn", rsHelper.getString(0, "barcode_scanner_yn"));
-                } catch (JSONException e) {
-                }
-                try {
                     ed.putString("nrChartAiYn", "");
                     ed.putString("nrChartAiYn", rsHelper.getString(0, "nr_chart_ai_yn"));
                 } catch (JSONException e) {

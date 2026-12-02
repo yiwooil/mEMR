@@ -89,9 +89,17 @@ public class EmrSettingsUtil {
 		return context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).getString("certificateHideYn", "").equalsIgnoreCase("Y");
 	}
 
-	// 로그인 정보 - 환자안전관리료 화면에서 내장 카메라를 스캐너로 사용할지 여무
-	public static boolean getBarcodeScannerYn(Context context){
-		return context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).getString("barcodeScannerYn", "").equalsIgnoreCase("Y");
+	private static final String PATIENT_SAFE_CHECK_CAMERA_ENABLED = "patientSafeCheckCameraEnabled:";
+
+	public static boolean isPatientSafeCheckCameraEnabled(Context context) {
+		SharedPreferences prefs = context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE);
+		return prefs.getBoolean(PATIENT_SAFE_CHECK_CAMERA_ENABLED + getHospitalId(context), false);
+	}
+
+	public static void setPatientSafeCheckCameraEnabled(Context context, boolean enabled) {
+		context.getSharedPreferences("emrdroid", Context.MODE_PRIVATE).edit()
+				.putBoolean(PATIENT_SAFE_CHECK_CAMERA_ENABLED + getHospitalId(context), enabled)
+				.apply();
 	}
 
 	// 로그인 정보 - 간호기록지 화면에서 AI 기능을 사용할지 여무
