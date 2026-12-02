@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.metrosoft.smart.emr.emrdroid.gt101"
     android:largeHeap="true"
-    android:versionCode="137"
-    android:versionName="2.5.2">
+    android:versionCode="138"
+    android:versionName="2.5.3">
     <!--
     <uses-sdk
         android:minSdkVersion="11"
