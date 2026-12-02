@@ -464,7 +464,7 @@ public class NrAdmAss extends MyActivity {
             mNewAssessmentLabel.setVisibility(View.GONE);
             showToastText("조회되었습니다.", true);
         } catch (JSONException e) {
-            showSimpleDialog("간호정보조사지 조회 응답 형식이 올바르지 않습니다.");
+            showSimpleDialog("간호정보조사지 조회 응답 형식이 올바르지 않습니다." + e.getLocalizedMessage());
         }
     }
 
