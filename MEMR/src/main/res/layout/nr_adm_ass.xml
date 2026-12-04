@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nr_adm_ass_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
     android:fillViewport="true">
-    <LinearLayout
+    <com.metrosoft.smart.emr.emrdroid.gt101.view.NrAdmAssFormLayout
         style="@style/NrAdmAssRow"
         android:id="@+id/nr_adm_ass_form"
         android:focusableInTouchMode="true"
@@ -15,43 +16,47 @@
         android:paddingTop="12dp"
         android:paddingRight="16dp"
         android:paddingBottom="120dp">
-        <LinearLayout
+        <android.support.constraint.ConstraintLayout
             style="@style/NrAdmAssRow"
-            android:orientation="horizontal">
+            android:id="@+id/nr_adm_ass_header">
             <TextView
                 style="@style/NrAdmAssHeading"
-                android:layout_width="0dp"
-                android:layout_weight="1"
+                android:id="@+id/nr_adm_ass_dx_label"
+                android:layout_width="wrap_content"
                 android:labelFor="@id/nr_adm_ass_txt_dx"
-                android:text="진단명" />
+                android:text="진단명"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 style="@style/NrAdmAssLabel"
+                android:id="@+id/nr_adm_ass_tel_label"
                 android:layout_width="192dp"
-                android:layout_marginLeft="8dp"
                 android:labelFor="@id/nr_adm_ass_txt_tel"
-                android:text="전화" />
-        </LinearLayout>
+                android:text="전화"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout
-            style="@style/NrAdmAssRow"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
             <EditText
                 style="@style/NrAdmAssMultilineInput"
                 android:id="@+id/nr_adm_ass_txt_dx"
                 android:layout_width="0dp"
                 android:layout_marginLeft="16dp"
-                android:layout_weight="1"
-                android:lines="3" />
+                android:layout_marginRight="8dp"
+                android:lines="3"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_tel_label"
+                app:layout_constraintTop_toBottomOf="@id/nr_adm_ass_dx_label" />
 
             <EditText
                 style="@style/NrAdmAssMultilineInput"
                 android:id="@+id/nr_adm_ass_txt_tel"
-                android:layout_width="192dp"
-                android:layout_marginLeft="8dp"
-                android:lines="3" />
-        </LinearLayout>
+                android:layout_width="0dp"
+                android:lines="3"
+                app:layout_constraintLeft_toLeftOf="@id/nr_adm_ass_tel_label"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_dx" />
+        </android.support.constraint.ConstraintLayout>
 
         <LinearLayout
             style="@style/NrAdmAssSection">
@@ -1341,32 +1346,58 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            style="@style/NrAdmAssInlineGroup"
+        <android.support.constraint.ConstraintLayout
+            style="@style/NrAdmAssRow"
+            android:id="@+id/nr_adm_ass_attribution"
             android:layout_marginTop="20dp"
             android:paddingLeft="16dp">
             <TextView
                 style="@style/NrAdmAssLabel"
+                android:id="@+id/nr_adm_ass_provider_label"
                 android:layout_width="wrap_content"
                 android:labelFor="@id/nr_adm_ass_txt_svc_nm"
-                android:text="정보제공자" />
+                android:text="정보제공자"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_txt_svc_nm"
+                app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_svc_nm"
+                app:layout_constraintBottom_toBottomOf="@id/nr_adm_ass_txt_svc_nm" />
             <EditText
-                style="@style/NrAdmAssInlineDetailInput"
-                android:id="@+id/nr_adm_ass_txt_svc_nm" />
+                style="@style/NrAdmAssInput"
+                android:id="@+id/nr_adm_ass_txt_svc_nm"
+                android:layout_width="0dp"
+                android:layout_marginLeft="8dp"
+                app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_provider_label"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_author_label"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 style="@style/NrAdmAssLabel"
+                android:id="@+id/nr_adm_ass_author_label"
                 android:layout_width="wrap_content"
                 android:layout_marginLeft="8dp"
-                android:text="작성자" />
+                android:text="작성자"
+                app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_txt_svc_nm"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_txt_empid"
+                app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_empid"
+                app:layout_constraintBottom_toBottomOf="@id/nr_adm_ass_txt_empid" />
             <EditText
-                style="@style/NrAdmAssInlineDetailInput"
+                style="@style/NrAdmAssInput"
                 android:id="@+id/nr_adm_ass_txt_empid"
-                android:contentDescription="작성자 ID" />
+                android:layout_width="0dp"
+                android:layout_marginLeft="8dp"
+                android:contentDescription="작성자 ID"
+                app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_author_label"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_txt_empnm"
+                app:layout_constraintTop_toTopOf="parent" />
             <EditText
-                style="@style/NrAdmAssInlineDetailInput"
+                style="@style/NrAdmAssInput"
                 android:id="@+id/nr_adm_ass_txt_empnm"
-                android:contentDescription="작성자 이름" />
-        </LinearLayout>
-    </LinearLayout>
+                android:layout_width="0dp"
+                android:layout_marginLeft="8dp"
+                android:contentDescription="작성자 이름"
+                app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_txt_empid"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_empid" />
+        </android.support.constraint.ConstraintLayout>
+    </com.metrosoft.smart.emr.emrdroid.gt101.view.NrAdmAssFormLayout>
 </ScrollView>
