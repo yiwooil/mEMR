@@ -1386,6 +1386,7 @@
                 android:layout_width="0dp"
                 android:layout_marginLeft="8dp"
                 android:contentDescription="작성자 ID"
+                android:enabled="false"
                 app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_author_label"
                 app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_txt_empnm"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -1395,9 +1396,24 @@
                 android:layout_width="0dp"
                 android:layout_marginLeft="8dp"
                 android:contentDescription="작성자 이름"
+                android:enabled="false"
                 app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_txt_empid"
-                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintRight_toLeftOf="@id/nr_adm_ass_search_author"
                 app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_empid" />
+            <ImageButton
+                android:id="@+id/nr_adm_ass_search_author"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:padding="0dp"
+                android:background="@drawable/selector_button_background"
+                android:src="@drawable/search_button_icon"
+                android:scaleType="center"
+                android:contentDescription="작성자 검색"
+                app:layout_constraintLeft_toRightOf="@id/nr_adm_ass_txt_empnm"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="@id/nr_adm_ass_txt_empnm"
+                app:layout_constraintBottom_toBottomOf="@id/nr_adm_ass_txt_empnm" />
         </android.support.constraint.ConstraintLayout>
     </com.metrosoft.smart.emr.emrdroid.gt101.view.NrAdmAssFormLayout>
 </ScrollView>

@@ -37,6 +37,7 @@ public class CommonCode extends MyActivity {
     public final static int DOCT_CODE = 2;
     public final static int OUT_DEPT_CODE = 3;
     public final static int OUT_DOCT_CODE = 4;
+    public final static int EMP_CODE = 5;
     //public final static int TPR_COLOR=3;
 
     private Integer mMode; // 0.병동 1.진료과 2.의사
@@ -74,6 +75,7 @@ public class CommonCode extends MyActivity {
         if (mMode == WARD_CODE) title = "병동선택";
         else if (mMode == DEPT_CODE || mMode == OUT_DEPT_CODE) title = "진료과선택";
         else if (mMode == DOCT_CODE || mMode == OUT_DOCT_CODE) title = "의사선택";
+        else if (mMode == EMP_CODE) title = "직원선택";
 
         if (mMode == DOCT_CODE || mMode == OUT_DOCT_CODE) mDptcd = intent.getStringExtra("dptcd");
 
@@ -178,6 +180,7 @@ public class CommonCode extends MyActivity {
         // mode = 0 : 병동
         //        1 : 진료과
         //        2 : 의사
+        //        5 : 직원
         mDialog = ProgressDialog.show(this, "", getString(R.string.query_wait_message), true);
         new Thread(new Runnable() {
             public void run() {
@@ -187,6 +190,7 @@ public class CommonCode extends MyActivity {
                 if (mMode == WARD_CODE) mode = "0";
                 else if (mMode == DEPT_CODE || mMode == OUT_DEPT_CODE) mode = "1";
                 else if (mMode == DOCT_CODE || mMode == OUT_DOCT_CODE) mode = "2";
+                else if (mMode == EMP_CODE) mode = "5";
                 // 코드리스트
                 mXml = "";
                 url = "CommonCodeServlet?hospitalid=" + hospitalId + "&mode=" + mode + "&dptcd=" + mDptcd;
@@ -250,6 +254,16 @@ public class CommonCode extends MyActivity {
                         map.put("code", rs.getString(i, "deptcd"));
                         map.put("codenm", rs.getString(i, "deptnm"));
                         map.put("codenm_disp", rs.getString(i, "deptnm"));
+                        mCommonCodeList.add(map);
+                    }
+                } else if (mMode == EMP_CODE) {
+                    for (int i = 0; i < rs.getRecordCount(); i++) {
+                        String empid = rs.getString(i, "empid");
+                        String empnm = rs.getString(i, "empnm");
+                        map = new HashMap<String, Object>();
+                        map.put("code", empid);
+                        map.put("codenm", empnm);
+                        map.put("codenm_disp", empnm + "(" + empid + ")");
                         mCommonCodeList.add(map);
                     }
                 } else {
@@ -345,7 +359,7 @@ public class CommonCode extends MyActivity {
                 for (int i = 0; i < mListView.getCount(); i++) {
                     String code = (String) (mCommonCodeList.get(i).get("code"));
                     //Log.d("EmrDroid","code=" + code);
-                    if (mDefault.equalsIgnoreCase(code)) {
+                    if (mDefault != null && mDefault.equalsIgnoreCase(code)) {
                         mListView.setItemChecked(i, true);
                         break;
                     }

@@ -48,25 +48,19 @@
 		android:layout_marginTop="@dimen/camera_area_height"
 		android:orientation="horizontal"
 		>
-		<!-- 타이틀바의 높이는 style에 정의되어 있음. -->
-		<!-- minWidth가 동작하지 않는다. -->
-		<!-- RelativeLayout이기 때문일까??? -->
-		<Button
+		<ImageButton
 			android:id="@+id/backButtonCTB"
-			android:text=""
-			android:textSize="@dimen/small_small_text_size"
 			android:clickable="true"
-			android:layout_width="wrap_content"
+			android:layout_width="@dimen/button_min_width"
 			android:layout_height="fill_parent"
 			android:layout_marginLeft="9dip"
 			android:layout_marginTop="@dimen/ctb_button_margin_top"
 			android:layout_marginBottom="@dimen/ctb_button_margin_bottom"
-			android:paddingLeft="@dimen/ctb_button_padding_left"
-			android:paddingRight="@dimen/ctb_button_padding_right"
-			android:minWidth="@dimen/button_min_width"
+			android:padding="0dp"
 			android:background="@drawable/selector_button_background"
-			android:drawableLeft="@drawable/prev_button_icon"
-			android:drawablePadding="@dimen/button_drawable_padding"
+			android:src="@drawable/back_button_icon"
+			android:scaleType="center"
+			android:contentDescription="@string/navigate_back"
 			android:layout_alignParentLeft="true" />
 		<TextView
 			android:id="@+id/titleCTB"

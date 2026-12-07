@@ -1,6 +1,7 @@
 package com.metrosoft.smart.emr.emrdroid.gt101.activity;
 
 import android.app.ProgressDialog;
+import android.content.Intent;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -314,6 +315,13 @@ public class NrAdmAss extends MyActivity {
         }
         setQueryButton(true);
         setButton2(true, "저장", BUTTON_TYPE_SAVE);
+        findViewById(R.id.nr_adm_ass_search_author).setOnClickListener(view -> {
+            TextView authorId = findViewById(R.id.nr_adm_ass_txt_empid);
+            Intent intent = new Intent(this, CommonCode.class);
+            intent.putExtra("mode", CommonCode.EMP_CODE);
+            intent.putExtra("default", authorId.getText().toString());
+            startActivityForResult(intent, CommonCode.EMP_CODE);
+        });
         allowAtMostOneChecked(findViewById(R.id.nr_adm_ass_ad_path_group));
         allowAtMostOneChecked(findViewById(R.id.nr_adm_ass_ad_method_group));
         configureExclusiveChoices();
@@ -337,6 +345,23 @@ public class NrAdmAss extends MyActivity {
     @Override
     public void onClickQueryButton(View view) {
         queryAssessment();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != CommonCode.EMP_CODE || resultCode != RESULT_OK || data == null) {
+            return;
+        }
+
+        String authorId = data.getStringExtra("code");
+        String authorName = data.getStringExtra("codenm");
+        if (authorId == null || authorId.trim().isEmpty() || authorName == null) {
+            return;
+        }
+
+        ((TextView) findViewById(R.id.nr_adm_ass_txt_empid)).setText(authorId.trim());
+        ((TextView) findViewById(R.id.nr_adm_ass_txt_empnm)).setText(authorName.trim());
     }
 
     private void queryAssessment() {

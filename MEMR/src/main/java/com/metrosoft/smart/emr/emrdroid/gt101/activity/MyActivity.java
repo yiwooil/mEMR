@@ -14,6 +14,7 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.DisplayCutout;
 import android.view.LayoutInflater;
@@ -24,6 +25,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -59,7 +61,7 @@ public class MyActivity extends Activity {
     protected Handler mHandler = new Handler();
 
     private TextView mTitleTextView = null;
-    private Button mBackButton = null;
+    private ImageButton mBackButton = null;
     private Button mQueryButton = null;
     private Button mButton1 = null;
     private Button mButton2 = null;
@@ -125,8 +127,10 @@ public class MyActivity extends Activity {
         mTitleTextView.setText(getTitle());
 
         // 뒤로가기버튼 기본 동작
-        mBackButton = (Button) findViewById(R.id.backButtonCTB);
-        mBackButton.setText(backButtonText);
+        mBackButton = findViewById(R.id.backButtonCTB);
+        if (!TextUtils.isEmpty(backButtonText)) {
+            mBackButton.setContentDescription(backButtonText);
+        }
         mBackButton.setOnClickListener(new Button.OnClickListener() {
             public void onClick(View v) {
                 onClickBackButton(v);

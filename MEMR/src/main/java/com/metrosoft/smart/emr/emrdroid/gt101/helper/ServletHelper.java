@@ -21,8 +21,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-import javax.net.ssl.*;
-
 import org.apache.http.HttpConnection;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
@@ -180,15 +178,7 @@ public class ServletHelper {
 		}
 		byte[] body = form.toString().getBytes("UTF-8");
 		URL url = new URL(getFullUrl(servlet));
-		HttpURLConnection conn;
-		if ("https".equalsIgnoreCase(url.getProtocol())) {
-			trustAllHosts();
-			HttpsURLConnection https = (HttpsURLConnection) url.openConnection();
-			https.setHostnameVerifier(DO_NOT_VERIFY);
-			conn = https;
-		} else {
-			conn = (HttpURLConnection) url.openConnection();
-		}
+		HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 		try {
 			conn.setConnectTimeout(10000);
 			conn.setReadTimeout(30000);
@@ -244,15 +234,7 @@ public class ServletHelper {
 	private String downloadXml(String addr, int readTimeOut) throws MalformedURLException, KeyManagementException, NoSuchAlgorithmException, IOException {
 		StringBuilder xml = new StringBuilder();
 		URL url = new URL(addr);
-		HttpURLConnection conn = null;
-		if (url.getProtocol().toLowerCase().equals("https")) {
-			trustAllHosts();
-			HttpsURLConnection https = (HttpsURLConnection) url.openConnection();
-			https.setHostnameVerifier(DO_NOT_VERIFY);
-			conn = https;
-		} else {
-			conn = (HttpURLConnection) url.openConnection();
-		}
+		HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 		if (conn != null) {
 			conn.setConnectTimeout(1000 * 10); // 10초 연결시도
 			conn.setReadTimeout(1000 * readTimeOut); // 30초 읽기대기
@@ -411,34 +393,4 @@ public class ServletHelper {
 		return resized;
 	}
 
-	private static void trustAllHosts() throws NoSuchAlgorithmException, KeyManagementException {
-		// Create a trust manager that does not validate certificate chains
-		TrustManager[] trustAllCerts = new TrustManager[] { new X509TrustManager() {
-			public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-				return new java.security.cert.X509Certificate[] {};
-			}
-
-			@Override
-			public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType) throws java.security.cert.CertificateException {
-				// TODO Auto-generated method stub
-			}
-
-			@Override
-			public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType) throws java.security.cert.CertificateException {
-				// TODO Auto-generated method stub
-			}
-		} };
-
-		// Install the all-trusting trust manager
-		SSLContext sc = SSLContext.getInstance("TLS");
-		sc.init(null, trustAllCerts, new java.security.SecureRandom());
-		HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
-	}
-
-	final static HostnameVerifier DO_NOT_VERIFY = new HostnameVerifier() {
-		@Override
-		public boolean verify(String hostname, SSLSession session) {
-			return true;
-		}
-	};
 }
