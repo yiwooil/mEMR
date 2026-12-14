@@ -90,9 +90,9 @@ public class TprSheet extends MyActivity {
             super.setButton1(true, "등록", super.BUTTON_TYPE_EDIT);
         }
         //super.setButton2(true,"옵션",super.BUTTON_TYPE_OPTION);
-        super.setLinkButton1(true, "처방");
-        super.setLinkButton2(true, "DM");
-        super.setLinkButton3(true, "IO");
+        super.setLinkButton1(true, "DM");
+        super.setLinkButton2(true, "IO");
+        super.setLinkButton3(true, "처방");
 
 //        // 제목표시줄 밑에 있는 TEMR 로그를 TEMR 페키지만 보이도록 처리
 //        RelativeLayout topBgLayout = (RelativeLayout)findViewById(R.id.top_bg_layout);
@@ -175,7 +175,7 @@ public class TprSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton1(View v) {
+    public void onClickLinkButton3(View v) {
         // 처방조회화면 호출
         Intent intent;
         intent = new Intent(TprSheet.this, Order.class);
@@ -188,7 +188,7 @@ public class TprSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton2(View v) {
+    public void onClickLinkButton1(View v) {
         // DM조회화면 호출
         Intent intent;
         intent = new Intent(TprSheet.this, DmSheet.class);
@@ -201,7 +201,7 @@ public class TprSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton3(View v) {
+    public void onClickLinkButton2(View v) {
         // IO조회화면 호출
         Intent intent;
         intent = new Intent(TprSheet.this, IoSheet.class);

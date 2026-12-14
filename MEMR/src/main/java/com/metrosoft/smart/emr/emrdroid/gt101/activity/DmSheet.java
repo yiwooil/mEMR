@@ -86,9 +86,9 @@ public class DmSheet extends MyActivity {
         } else {
             super.setButton1(true, "등록", super.BUTTON_TYPE_EDIT);
         }
-        super.setLinkButton1(true, "처방");
-        super.setLinkButton2(true, "TPR");
-        super.setLinkButton3(true, "IO");
+        super.setLinkButton1(true, "TPR");
+        super.setLinkButton2(true, "IO");
+        super.setLinkButton3(true, "처방");
 
         mPatientInfoTextView = (TextView) findViewById(R.id.patientInfoTextView);
         mDmView = new DmGraphicsView(this);
@@ -164,7 +164,7 @@ public class DmSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton1(View v) {
+    public void onClickLinkButton3(View v) {
         // 처방조회화면 호출
         Intent intent;
         intent = new Intent(DmSheet.this, Order.class);
@@ -177,7 +177,7 @@ public class DmSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton2(View v) {
+    public void onClickLinkButton1(View v) {
         // TPR조회화면 호출
         Intent intent;
         intent = new Intent(DmSheet.this, TprSheet.class);
@@ -190,7 +190,7 @@ public class DmSheet extends MyActivity {
     }
 
     @Override
-    public void onClickLinkButton3(View v) {
+    public void onClickLinkButton2(View v) {
         // TPR조회화면 호출
         Intent intent;
         intent = new Intent(DmSheet.this, IoSheet.class);
