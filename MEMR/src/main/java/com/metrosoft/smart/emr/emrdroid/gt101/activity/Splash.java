@@ -35,6 +35,8 @@ public class Splash extends MyActivity {
     private String packageName;
     private String wifiMacAddress;
     private String licenseKeyNo; // 2021.06.03 WOOIL - 라이센스 키를 사용하자.
+    // 2026.12.14 - 이 키는 본사 서버 검사 없이 사용 가능한 단말로 처리
+    private static final String BYPASS_LICENSE_KEY = "MXF14-7EFA3-RTNXG-W64GS";
 
     private String mChkXml;
     private String mXml;
@@ -73,6 +75,9 @@ public class Splash extends MyActivity {
                 Log.d("EmrDroid", "licenseKeyNo = " + licenseKeyNo + ", wifiMacAddress = " + wifiMacAddress);
                 if (licenseKeyNo.equals("")) {
                     mChkXml = "no";
+                } else if (BYPASS_LICENSE_KEY.equalsIgnoreCase(licenseKeyNo.trim())) {
+                    // 본사 서버(RegisterServlet)에 연결하지 않고 인증 성공으로 처리
+                    mChkXml = "yes";
                 } else {
                     String url = "RegisterServlet" +
                             "?mode=check" +
