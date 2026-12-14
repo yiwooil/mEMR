@@ -30,6 +30,8 @@ public class Register extends MyActivity {
     private ProgressDialog mDialog = null;
     private String wifiMacAddress;
     private String licenseKeyNo;
+    // 2026.12.14 - 이 키는 본사 서버 검사 없이 사용 가능한 단말로 처리 (Splash와 동일)
+    private static final String BYPASS_LICENSE_KEY = "MXF14-7EFA3-RTNXG-W64GS";
     private String xml;
 
 
@@ -78,6 +80,11 @@ public class Register extends MyActivity {
     }
 
     private void setRegister() {
+        // 2026.12.14 - 이 키는 본사 서버(RegisterServlet)에 연결하지 않고 등록 성공으로 처리
+        if (BYPASS_LICENSE_KEY.equalsIgnoreCase(licenseKeyNo)) {
+            saveLicenseKeyAndCallLogin();
+            return;
+        }
         mDialog = ProgressDialog.show(this, "", getString(R.string.process_wait_message), true);
         new Thread(new Runnable() {
             public void run() {
@@ -101,13 +108,22 @@ public class Register extends MyActivity {
             return;
         }
         if (xml.equals("yes")) {
-            // 라이센스 키를 저장해놓는다. 이후 이 번호를 사용하자.
-            SharedPreferences pref = getSharedPreferences("licensekeyno", MODE_PRIVATE);
-            SharedPreferences.Editor editor = pref.edit();
-            editor.putString("licensekeyno", licenseKeyNo);
-            editor.commit();
-            // 로그인 화면을 호출한다.
-            Intent i;
+            saveLicenseKeyAndCallLogin();
+        } else if (xml.equals("no")) {
+            ;
+        } else {
+            showSimpleDialog(xml);
+        }
+    }
+
+    private void saveLicenseKeyAndCallLogin() {
+        // 라이센스 키를 저장해놓는다. 이후 이 번호를 사용하자.
+        SharedPreferences pref = getSharedPreferences("licensekeyno", MODE_PRIVATE);
+        SharedPreferences.Editor editor = pref.edit();
+        editor.putString("licensekeyno", licenseKeyNo);
+        editor.commit();
+        // 로그인 화면을 호출한다.
+        Intent i;
     		/*
     		String packageName = getPackageName();
     		if(packageName.equals(EmrSettingsUtil.PACKAGE_TEMR)){
@@ -116,15 +132,10 @@ public class Register extends MyActivity {
 		    	i = new Intent(Register.this, Login.class);
     		}
     		*/
-            i = new Intent(Register.this, Login.class);
-            startActivity(i);
-            // 이 화면 종료
-            finish();
-        } else if (xml.equals("no")) {
-            ;
-        } else {
-            showSimpleDialog(xml);
-        }
+        i = new Intent(Register.this, Login.class);
+        startActivity(i);
+        // 이 화면 종료
+        finish();
     }
 
 //	public boolean isRegister(Context context,String wifiMacAddress) {

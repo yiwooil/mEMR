@@ -50,6 +50,8 @@ public class Login extends MyActivity {
     private ArrayList<String> servletUseYnList = new ArrayList<String>();
     private ArrayList<String> servletIpList = new ArrayList<String>();
     private ArrayList<String> emrCompanyList = new ArrayList<String>();
+    // 2026.12.14 - 이 키는 본사 서버 검사 없이 사용 가능한 단말로 처리
+    private static final String BYPASS_LICENSE_KEY = "MXF14-7EFA3-RTNXG-W64GS";
 
     private LinearLayout mLayout;
     private EditText mLoginUserId;
@@ -357,21 +359,26 @@ public class Login extends MyActivity {
                 String wifiMacAddress = getWifiMacAddress();
                 SharedPreferences pref = getSharedPreferences("licensekeyno", MODE_PRIVATE);
                 String licenseKeyNo = pref.getString("licensekeyno", "");
+                // 2026.12.14 - 우회 키이면 본사 서버(BasecampServlet)를 부르지 않고 고정 병원 사용
+                final boolean useFixedHospital = BYPASS_LICENSE_KEY.equalsIgnoreCase(licenseKeyNo);
 
-                String url = "BasecampServlet" +
-                             "?mode=hospitallist" +
-                             "&wifimacaddress=" + wifiMacAddress +
-                             "&licensekeyno=" + licenseKeyNo;
+                if (!useFixedHospital) {
+                    String url = "BasecampServlet" +
+                                 "?mode=hospitallist" +
+                                 "&wifimacaddress=" + wifiMacAddress +
+                                 "&licensekeyno=" + licenseKeyNo;
 
 
-                xml = getXml(url, true);
+                    xml = getXml(url, true);
+                }
                 mHandler.post(new Runnable() {
                     public void run() {
                         // 조회중 화면이 전환되는 경우 dialog가 사라져서 오류가 발생한다.
                         // 이를 방지함.
                         try {
                             mDialog.dismiss();
-                            setHospitalList(layout);
+                            if (useFixedHospital) setFixedHospitalList(layout);
+                            else setHospitalList(layout);
                         } catch (Exception e) {
                             ;
                         }
@@ -427,6 +434,21 @@ public class Login extends MyActivity {
             super.showSimpleDialog(ex.getMessage());
         }
 
+    }
+
+    // 2026.12.14 - 본사 병원목록 대신 고정된 병원 정보를 사용 (우회 키 사용 시)
+    private void setFixedHospitalList(LinearLayout layout) {
+        hospitalIdList.add("E001");
+        hospitalNameList.add("DHC글로벌교육센터");
+        maskYnList.add("N");                         // 로그인 후 병원 서버 값으로 덮어씀
+        servletUseYnList.add("Y");
+        servletIpList.add("http://192.168.150.4:8001");
+        emrCompanyList.add("metrosoft");             // 로그인 후 병원 서버 값으로 덮어씀
+        Spinner spin = (Spinner) layout.findViewById(R.id.hospitalListSpinner);
+        spin.setBackgroundColor(layout.getDrawingCacheBackgroundColor());
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, hospitalNameList);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spin.setAdapter(adapter);
     }
 
     // 앱의 실제 versionName을 가져온다.
